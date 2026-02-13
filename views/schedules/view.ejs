@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+  <div>
+    <h1 class="page-title">Class Schedule 📅</h1>
+    <p class="page-subtitle">Weekly timetable</p>
+  </div>
+  <% if (currentUser && currentUser.role === 'teacher') { %>
+    <a href="/schedules/add" class="btn">+ Add Class</a>
+  <% } %>
+</div>
+
+<div class="panel">
+  <% if (days && days.length) { %>
+    <div style="display: grid; gap: 24px;">
+      <% days.forEach(day => { %>
+        <div>
+          <h3 style="margin: 0 0 12px 0; color: var(--primary);">📅 <%= day %></h3>
+          
+          <% if (schedule[day] && schedule[day].length) { %>
+            <div style="display: grid; gap: 8px;">
+              <% schedule[day].forEach(item => { %>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-secondary); border-radius: var(--radius); border: 1px solid var(--border);">
+                  <div>
+                    <div style="font-weight: 600; color: var(--text);"><%= item.subject %></div>
+                    <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+                      🕐 <%= item.time %> | 🏛️ <%= item.room %>
+                    </div>
+                  </div>
+                  <% if (currentUser && currentUser.role === 'teacher') { %>
+                    <form method="post" action="/schedules/<%= item.id %>/delete" style="display: inline;">
+                      <button type="submit" class="link danger" style="font-size: 12px;" onclick="return confirm('Remove this class?')">Remove</button>
+                    </form>
+                  <% } %>
+                </div>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <div style="padding: 20px; background: var(--bg-secondary); border-radius: var(--radius); text-align: center; color: var(--text-tertiary); font-size: 13px;">
+              No classes scheduled
+            </div>
+          <% } %>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="muted">No schedule available</div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

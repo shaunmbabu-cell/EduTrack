@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTrack - Student Management System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="sidebar-logo">
+        <div class="sidebar-logo-icon">📚</div>
+        <div class="sidebar-logo-text">
+          <strong>EduTrack</strong>
+          <small><%= currentUser ? currentUser.role.toUpperCase() : 'APP' %></small>
+        </div>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <% if (currentUser && currentUser.role === 'teacher') { %>
+        <li class="sidebar-nav-item">
+          <a href="/dashboard/teacher" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">📊</span> Dashboard
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/students" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">👥</span> Students
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/attendance/mark" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">✓</span> Attendance
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/leaves/requests" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">📋</span> Leaves
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/grades" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">⭐</span> Grades
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/schedules/view" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">📅</span> Schedule
+          </a>
+        </li>
+      <% } else if (currentUser && currentUser.role === 'student') { %>
+        <li class="sidebar-nav-item">
+          <a href="/dashboard/student" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">📊</span> Dashboard
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/attendance/my" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">📝</span> Attendance
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/leaves/apply" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">📨</span> Apply Leave
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/leaves/my" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">📋</span> My Leaves
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/grades/my" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">⭐</span> My Grades
+          </a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/schedules/view" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">📅</span> Schedule
+          </a>
+        </li>
+      <% } else { %>
+        <li class="sidebar-nav-item">
+          <a href="/auth" class="sidebar-nav-link">
+            <span class="sidebar-nav-icon">🔐</span> Login
+          </a>
+        </li>
+      <% } %>
+    </nav>
+
+    <% if (currentUser) { %>
+      <div class="sidebar-user">
+        <div class="user-avatar"><%= currentUser.email.charAt(0).toUpperCase() %></div>
+        <div class="user-info">
+          <span class="user-info-name"><%= currentUser.email.split('@')[0] %></span>
+          <span class="user-info-role"><%= currentUser.role %></span>
+        </div>
+      </div>
+    <% } %>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="site-header">
+      <div class="header-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search...">
+      </div>
+      <div class="header-actions">
+        <% if (currentUser) { %>
+          <button class="btn-icon" title="Notifications">🔔</button>
+          <form method="post" action="/auth/logout" style="display: inline;">
+            <button class="btn" type="submit">👋 Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/auth" class="btn">Login</a>
+        <% } %>
+      </div>
+    </header>
+
+    <main class="container">

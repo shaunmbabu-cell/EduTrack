@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1 class="page-title">My Leave Applications 📋</h1>
+  <p class="page-subtitle">Track your leave requests</p>
+</div>
+
+<div class="panel">
+  <% if (leaves && leaves.length) { %>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>From</th>
+            <th>To</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Applied</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% leaves.forEach(leave => { %>
+            <tr>
+              <td><%= new Date(leave.startDate).toLocaleDateString() %></td>
+              <td><%= new Date(leave.endDate).toLocaleDateString() %></td>
+              <td style="max-width: 300px;"><%= leave.reason %></td>
+              <td><span class="badge <%= leave.status %>"><%= leave.status.charAt(0).toUpperCase() + leave.status.slice(1) %></span></td>
+              <td style="font-size: 13px; color: var(--text-secondary);"><%= new Date(leave.appliedAt).toLocaleDateString() %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="muted">No leave applications yet • <a href="/leaves/apply" style="color: var(--primary);">Apply now</a></div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "leave_1770958853896",
+    "studentId": "user_student",
+    "startDate": "2026-02-13",
+    "endDate": "2026-02-14",
+    "reason": "Fever",
+    "status": "approved",
+    "appliedAt": "2026-02-13T05:00:53.897Z",
+    "updatedAt": "2026-02-13T05:02:28.971Z"
+  }
+]

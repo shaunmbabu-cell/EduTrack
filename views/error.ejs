@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <h1 class="page-title">Error</h1>
+  <p class="page-subtitle"><%= error %></p>
+</div>
+
+<div class="panel" style="text-align: center; padding: 60px 40px;">
+  <div style="font-size: 64px; margin-bottom: 20px;">⚠️</div>
+  <h2><%= error || 'Something went wrong' %></h2>
+  <p style="color: var(--text-secondary); margin: 12px 0 24px 0;">We encountered an error while processing your request.</p>
+  <a href="/" class="btn">Go Back Home</a>
+</div>
+
+<%- include('partials/footer') %>

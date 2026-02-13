@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1 class="page-title">My Attendance 📝</h1>
+  <p class="page-subtitle">Your attendance records</p>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <div style="text-align: center;">
+      <div style="font-size: 32px; color: var(--success); font-weight: 700;"><%= stats.presentDays %></div>
+      <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Days Present</div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="text-align: center;">
+      <div style="font-size: 32px; color: var(--danger); font-weight: 700;"><%= stats.absentDays %></div>
+      <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Days Absent</div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="text-align: center;">
+      <div style="font-size: 32px; color: var(--primary); font-weight: 700;"><%= stats.percentage %>%</div>
+      <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Attendance Rate</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Attendance History</h2>
+  
+  <% if (records && records.length) { %>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Marked At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% records.forEach(record => { %>
+            <tr>
+              <td><strong><%= new Date(record.date).toLocaleDateString() %></strong></td>
+              <td>
+                <span class="badge <%= record.status %>">
+                  <%= record.status === 'present' ? '✓' : '✗' %> <%= record.status.charAt(0).toUpperCase() + record.status.slice(1) %>
+                </span>
+              </td>
+              <td style="font-size: 13px; color: var(--text-secondary);"><%= new Date(record.markedAt).toLocaleDateString() %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="muted">No attendance records yet</div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

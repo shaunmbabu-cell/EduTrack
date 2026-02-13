@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1 class="page-title">My Grades ⭐</h1>
+  <p class="page-subtitle">Your academic performance</p>
+</div>
+
+<div class="panel">
+  <% if (grades && grades.length) { %>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Recorded</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% grades.forEach(grade => { %>
+            <tr>
+              <td><strong><%= grade.subject %></strong></td>
+              <td style="font-weight: 600; color: var(--primary);"><%= grade.marks %>/100</td>
+              <td>
+                <span class="badge" style="background: rgba(59, 130, 246, 0.1); color: var(--primary); font-weight: 700; font-size: 14px;">
+                  <%= grade.grade %>
+                </span>
+              </td>
+              <td style="font-size: 13px; color: var(--text-secondary);"><%= new Date(grade.addedAt).toLocaleDateString() %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="muted">No grades yet. Check back later!</div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

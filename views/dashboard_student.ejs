@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <h1 class="page-title">Welcome, <%= currentUser.email.split('@')[0].charAt(0).toUpperCase() + currentUser.email.split('@')[0].slice(1) %>! 👨‍🎓</h1>
+  <p class="page-subtitle">Check your attendance, grades, and applications</p>
+</div>
+
+<div class="card-grid">
+  <a href="/attendance/my" class="card">
+    <div class="card-header">
+      <div class="card-icon">📝</div>
+      <div>
+        <div class="card-title">My Attendance</div>
+        <div class="card-desc">View your records</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="/grades/my" class="card">
+    <div class="card-header">
+      <div class="card-icon">⭐</div>
+      <div>
+        <div class="card-title">My Grades</div>
+        <div class="card-desc">Check your scores</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="/schedules/view" class="card">
+    <div class="card-header">
+      <div class="card-icon">📅</div>
+      <div>
+        <div class="card-title">Class Schedule</div>
+        <div class="card-desc">View timetable</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="/leaves/apply" class="card">
+    <div class="card-header">
+      <div class="card-icon">📨</div>
+      <div>
+        <div class="card-title">Apply Leave</div>
+        <div class="card-desc">Request time off</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="/leaves/my" class="card">
+    <div class="card-header">
+      <div class="card-icon">📋</div>
+      <div>
+        <div class="card-title">My Leave Status</div>
+        <div class="card-desc">Track applications</div>
+      </div>
+    </div>
+  </a>
+</div>
+
+<%- include('partials/footer') %>

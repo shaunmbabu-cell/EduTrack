@@ -1,0 +1,70 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <h1 class="page-title">Welcome, <%= currentUser.email.split('@')[0].charAt(0).toUpperCase() + currentUser.email.split('@')[0].slice(1) %>! 👨‍🏫</h1>
+  <p class="page-subtitle">Manage students, grades, attendance, and leave requests</p>
+</div>
+
+<div class="card-grid">
+  <a href="/students" class="card">
+    <div class="card-header">
+      <div class="card-icon">👥</div>
+      <div>
+        <div class="card-title">Students</div>
+        <div class="card-desc"><%= studentCount || 0 %> students</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="/attendance/mark" class="card">
+    <div class="card-header">
+      <div class="card-icon">✓</div>
+      <div>
+        <div class="card-title">Mark Attendance</div>
+        <div class="card-desc">Record student presence</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="/leaves/requests" class="card">
+    <div class="card-header">
+      <div class="card-icon">📋</div>
+      <div>
+        <div class="card-title">Leave Requests</div>
+        <div class="card-desc"><%= pendingLeaves || 0 %> pending</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="/grades" class="card">
+    <div class="card-header">
+      <div class="card-icon">⭐</div>
+      <div>
+        <div class="card-title">Grades</div>
+        <div class="card-desc"><%= totalGrades || 0 %> records</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="/grades/add" class="card">
+    <div class="card-header">
+      <div class="card-icon">📝</div>
+      <div>
+        <div class="card-title">Add Grade</div>
+        <div class="card-desc">Record new grades</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="/schedules/view" class="card">
+    <div class="card-header">
+      <div class="card-icon">📅</div>
+      <div>
+        <div class="card-title">Schedule</div>
+        <div class="card-desc">Manage timetable</div>
+      </div>
+    </div>
+  </a>
+</div>
+
+<%- include('partials/footer') %>

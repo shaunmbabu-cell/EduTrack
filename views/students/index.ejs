@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+  <div>
+    <h1 class="page-title">Student Directory 👥</h1>
+    <p class="page-subtitle">Manage all students</p>
+  </div>
+  <a href="/students/new" class="btn">+ Add Student</a>
+</div>
+
+<div class="panel">
+  <form method="get" action="/students" style="margin-bottom: 20px; display: flex; gap: 8px;">
+    <input name="q" type="text" placeholder="Search by name or email..." value="<%= q %>" style="flex: 1;">
+    <button type="submit" class="btn">Search</button>
+  </form>
+
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th>Year</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (students && students.length) { %>
+          <% students.forEach(student => { %>
+            <tr>
+              <td><strong><a href="/students/<%= student.id %>"><%= student.name %></a></strong></td>
+              <td><%= student.email %></td>
+              <td><%= student.course %></td>
+              <td><span class="badge"><%= student.year %></span></td>
+              <td>
+                <a href="/students/<%= student.id %>/edit" class="link">Edit</a>
+                <form action="/students/<%= student.id %>/delete" method="post" class="inline">
+                  <button type="submit" class="link danger" onclick="return confirm('Delete this student?')">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        <% } else { %>
+          <tr>
+            <td colspan="5" class="muted">No students found</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

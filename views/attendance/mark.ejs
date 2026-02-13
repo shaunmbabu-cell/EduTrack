@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1 class="page-title">Mark Attendance ✓</h1>
+  <p class="page-subtitle">Record student attendance for a specific date</p>
+</div>
+
+<div class="panel">
+  <form method="get" action="/attendance/mark" style="margin-bottom: 20px; display: flex; gap: 8px; align-items: flex-end;">
+    <div style="flex: 1;">
+      <label>Select Date</label>
+      <input type="date" name="date" value="<%= date %>" required style="width: 100%;">
+    </div>
+    <button type="submit" class="btn">Filter</button>
+  </form>
+
+  <form method="post" action="/attendance/mark">
+    <input type="hidden" name="date" value="<%= date %>">
+    
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (students && students.length) { %>
+            <% students.forEach(student => { %>
+              <tr>
+                <td><strong><%= student.name %></strong></td>
+                <td><%= student.email %></td>
+                <td>
+                  <select name="status" required>
+                    <option value="present">✓ Present</option>
+                    <option value="absent">✗ Absent</option>
+                  </select>
+                </td>
+                <td>
+                  <input type="hidden" name="studentId" value="<%= student.id %>">
+                  <button type="submit" class="btn" style="padding: 8px 12px; font-size: 13px;">Mark</button>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="4" class="muted">No students available</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,16 @@
+{
+  "user_teacher": {
+    "id": "user_teacher",
+    "email": "teacher@example.com",
+    "password": "$2a$10$u6BW.ivPz/TQkVXeNYrVxufqFJuyj63rATw6cVrI1XRpbX6jYkGr2",
+    "role": "teacher",
+    "createdAt": "2026-02-12T00:00:00.000Z"
+  },
+  "user_student": {
+    "id": "user_student",
+    "email": "student@example.com",
+    "password": "$2a$10$u6BW.ivPz/TQkVXeNYrVxufqFJuyj63rATw6cVrI1XRpbX6jYkGr2",
+    "role": "student",
+    "createdAt": "2026-02-12T00:00:00.000Z"
+  }
+}

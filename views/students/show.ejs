@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+  <div>
+    <h1 class="page-title"><%= student.name %></h1>
+    <p class="page-subtitle">Student profile details</p>
+  </div>
+  <div style="display: flex; gap: 8px;">
+    <a href="/students/<%= student.id %>/edit" class="btn">Edit</a>
+    <a href="/students" class="btn outline">Back</a>
+  </div>
+</div>
+
+<div class="panel" style="max-width: 500px;">
+  <dl>
+    <dt>Name</dt>
+    <dd><%= student.name %></dd>
+    
+    <dt>Email</dt>
+    <dd><%= student.email %></dd>
+    
+    <dt>Course</dt>
+    <dd><%= student.course %></dd>
+    
+    <dt>Year</dt>
+    <dd><span class="badge"><%= student.year %></span></dd>
+    
+    <dt>Registered</dt>
+    <dd><%= new Date(student.createdAt).toLocaleDateString() %></dd>
+  </dl>
+</div>
+
+<%- include('../partials/footer') %>

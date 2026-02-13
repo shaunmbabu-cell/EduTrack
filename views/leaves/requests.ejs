@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1 class="page-title">Leave Requests 📋</h1>
+  <p class="page-subtitle">Review and approve student leave requests</p>
+</div>
+
+<div class="panel">
+  <% if (requests && requests.length) { %>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% requests.forEach(request => { %>
+            <tr>
+              <td><strong><%= request.studentName %></strong></td>
+              <td><%= new Date(request.startDate).toLocaleDateString() %></td>
+              <td><%= new Date(request.endDate).toLocaleDateString() %></td>
+              <td style="max-width: 250px;"><%= request.reason %></td>
+              <td><span class="badge <%= request.status %>"><%= request.status.charAt(0).toUpperCase() + request.status.slice(1) %></span></td>
+              <td>
+                <% if (request.status === 'pending') { %>
+                  <div style="display: flex; gap: 8px;">
+                    <form method="post" action="/leaves/<%= request.id %>/status" style="display: inline;">
+                      <input type="hidden" name="status" value="approved">
+                      <button type="submit" class="link" style="color: var(--success);">Approve</button>
+                    </form>
+                    <form method="post" action="/leaves/<%= request.id %>/status" style="display: inline;">
+                      <input type="hidden" name="status" value="rejected">
+                      <button type="submit" class="link danger">Reject</button>
+                    </form>
+                  </div>
+                <% } else { %>
+                  <span style="color: var(--text-tertiary); font-size: 13px;">No action</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="muted">No pending leave requests</div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>
